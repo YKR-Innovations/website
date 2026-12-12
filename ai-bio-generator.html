@@ -3,123 +3,140 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Bio Generator for Instagram, YouTube, X, TikTok & LinkedIn</title>
-<meta name="description" content="Free AI bio generator. Create catchy bios for Instagram, YouTube, X, TikTok, LinkedIn and Facebook in seconds.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<title>YKR Innovations AI Bio Generator</title>
 <style>
-:root{--bg:#eef1f7;--surface:#fff;--ink:#111827;--muted:#5b6475;--line:#d9deea;--accent:#4f35f0;--accent-ink:#fff;--hi:#ffd35c;--ok:#0f8a5f;--warn:#c2410c}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1220;--surface:#171c2e;--ink:#eef1fa;--muted:#9aa3b8;--line:#2a3150;--accent:#8b79ff;--accent-ink:#0e1220;--ok:#4ade9f;--warn:#fb923c}}
-:root[data-theme="dark"]{--bg:#0e1220;--surface:#171c2e;--ink:#eef1fa;--muted:#9aa3b8;--line:#2a3150;--accent:#8b79ff;--accent-ink:#0e1220;--ok:#4ade9f;--warn:#fb923c}
-*{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;min-height:100vh}
-.wrap{max-width:1040px;margin:0 auto;padding:26px 16px 60px}
-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-h1{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-weight:800;font-size:clamp(2rem,6vw,3.3rem);line-height:1.05;margin:0 0 10px;letter-spacing:-.02em}
-h1 mark{background:var(--hi);color:#111827;padding:0 .18em;border-radius:6px}
-.sub{color:var(--muted);max-width:52ch;margin:0}
-.theme{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;white-space:nowrap}
-.grid{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:22px;align-items:start;margin-top:26px}
-@media(max-width:820px){.grid{grid-template-columns:1fr}}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
-label.t{display:block;font-weight:600;font-size:.92rem;margin:16px 0 6px}
-label.t:first-child{margin-top:0}
-input[type=text],select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
-input:focus,select:focus,button:focus-visible,.chip:focus-within{outline:3px solid var(--accent);outline-offset:1px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{position:relative}
-.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.chip span{display:block;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:.9rem}
-.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.row{display:flex;align-items:center;gap:10px;margin-top:16px}
-.row input{width:18px;height:18px;accent-color:var(--accent)}
-.go{width:100%;margin-top:20px;padding:14px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:800 1.05rem "Bricolage Grotesque",Figtree,sans-serif;cursor:pointer}
-.go[disabled]{opacity:.6;cursor:wait}
-.err{color:var(--warn);font-size:.88rem;min-height:1.2em;margin:10px 0 0}
-.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.head h2{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-size:1.3rem;margin:0}
-.head small{color:var(--muted)}
-.tabs{display:flex;gap:8px;margin-bottom:14px}
-.tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
-.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.empty{border:2px dashed var(--line);border-radius:18px;padding:34px 22px;color:var(--muted);text-align:center}
-.note{font-size:.85rem;color:var(--muted);margin:0 0 12px}
-.bio{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
-.bio pre{margin:0 0 12px;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:1.02rem}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.count{font-size:.85rem;color:var(--ok);font-weight:600}
-.count.over{color:var(--warn)}
-.acts{display:flex;gap:8px}
-.btn{border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:9px;padding:7px 12px;font:600 .88rem Figtree,sans-serif;cursor:pointer}
-.btn.done{background:var(--ok);border-color:var(--ok);color:#fff}
-.btn.fav-on{background:var(--hi);border-color:var(--hi);color:#111827}
-.skel{height:92px;border-radius:14px;margin-bottom:12px;background:linear-gradient(90deg,var(--line),var(--surface),var(--line));background-size:200% 100%;animation:sh 1.2s linear infinite}
-@keyframes sh{to{background-position:-200% 0}}
-@media(prefers-reduced-motion:reduce){.skel{animation:none}}
-footer{margin-top:34px;color:var(--muted);font-size:.85rem}
+body{font-family:Arial,sans-serif;background:#f1f3fa;color:#16172a;margin:0;padding:20px}
+main{max-width:950px;margin:auto}
+.card{background:white;padding:22px;border-radius:16px;margin:15px 0;color:#17182b}
+.layout{display:grid;grid-template-columns:340px 1fr;gap:20px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}}
+label{display:block;margin:12px 0 6px;font-weight:bold}
+input,select{box-sizing:border-box;width:100%;padding:11px;border:1px solid #ccc;border-radius:8px}
+button{padding:12px;border:0;border-radius:9px;cursor:pointer}
+.primary{width:100%;margin-top:18px;background:#5945e8;color:white;font-weight:bold}
+.bio{padding:15px;border:1px solid #ddd;border-radius:10px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.status{color:#555}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div>
-      <h1>Write your bio in <mark>10 seconds</mark></h1>
-      <p class="sub">Pick a platform, tell us what you do, and get AI-written bios that fit each platform's character limit.</p>
-    </div>
-    <button class="theme" id="theme" type="button">Dark mode</button>
-  </header>
+<main>
+<header>
+<h1>✨ AI Bio Generator</h1>
+<p>YKR Innovations — Create amazing profile bios with AI</p>
+</header>
+<div class="layout">
+<form class="card" id="bioForm">
+<label>Platform</label>
+<select id="platform">
+<option>Instagram</option><option>YouTube</option>
+<option>TikTok</option><option>LinkedIn</option>
+<option>X</option><option>Facebook</option>
+</select>
+<label>Name or Brand</label>
+<input id="name" placeholder="Your name or brand">
+<label>What do you do?</label>
+<input id="role" required placeholder="Creator, coach, business owner">
+<label>Keywords or Location</label>
+<input id="extra" placeholder="Fitness, Mumbai, travel">
+<label>Call to Action</label>
+<input id="cta" placeholder="DM for collaborations">
+<label>Tone</label>
+<select id="tone">
+<option>Professional</option><option>Friendly</option>
+<option>Funny</option><option>Creative</option>
+<option>Confident</option><option>Inspirational</option>
+</select>
+<label>Language</label>
+<select id="language">
+<option>English</option><option>Hinglish</option>
+<option>Hindi</option><option>Marathi</option>
+<option>Spanish</option><option>French</option>
+</select>
+<label>Length</label>
+<select id="length">
+<option>Short</option><option selected>Medium</option><option>Long</option>
+</select>
+<label><input type="checkbox" id="emoji" checked style="width:auto"> Add Emojis</label>
+<button class="primary" id="generate">Generate Bios 🚀</button>
+</form>
+<section class="card">
+<h2>Your Bios</h2>
+<p id="status" class="status">Enter your details and generate!</p>
+<div id="results"></div>
+</section>
+</div>
+</main>
+<script>
+const WORKER_URL="https://ykr-bi-o-generator.ykrinnovation.workers.dev";
+const form=document.getElementById("bioForm");
+const button=document.getElementById("generate");
+const status=document.getElementById("status");
+const results=document.getElementById("results");
 
-  <div class="grid">
-    <form class="panel" id="form" autocomplete="off">
-      <label class="t">Platform</label>
-      <div class="chips" id="platforms"></div>
+form.addEventListener("submit",async function(e){
+e.preventDefault();
+results.innerHTML="";
+button.disabled=true;
+button.textContent="Generating...";
+status.textContent="Connecting to Gemini...";
 
-      <label class="t" for="name">Your name or brand</label>
-      <input type="text" id="name" placeholder="e.g. Yogesh">
+const payload={
+provider:"gemini",
+platform:document.getElementById("platform").value,
+name:document.getElementById("name").value,
+role:document.getElementById("role").value,
+extra:document.getElementById("extra").value,
+cta:document.getElementById("cta").value,
+tone:document.getElementById("tone").value,
+language:document.getElementById("language").value,
+length:document.getElementById("length").value.toLowerCase(),
+emoji:document.getElementById("emoji").checked,
+count:5
+};
 
-      <label class="t" for="role">What do you do?</label>
-      <input type="text" id="role" placeholder="e.g. Travel vlogger, fitness coach, designer">
+try{
+const response=await fetch(WORKER_URL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(payload)
+});
+const data=await response.json();
+if(!response.ok)throw new Error(data.error||"Request failed");
 
-      <label class="t" for="extra">Keywords or location (optional)</label>
-      <input type="text" id="extra" placeholder="e.g. Hyderabad, budget trips, reels">
+let bios=data.bios;
+if(typeof bios==="string"){
+try{bios=JSON.parse(bios)}catch{}
+}
+if(!Array.isArray(bios))bios=data.results||[];
+if(!bios.length)throw new Error("No bios returned by Worker");
 
-      <label class="t" for="cta">Call to action (optional)</label>
-      <input type="text" id="cta" placeholder="e.g. DM for collabs, Subscribe below">
+status.textContent="Generated "+bios.length+" bios!";
 
-      <label class="t">Tone</label>
-      <div class="chips" id="tones"></div>
+bios.forEach(item=>{
+const bio=typeof item==="string"?item:(item.bio||item.text||item.content||"");
+if(!bio)return;
+const box=document.createElement("div");
+box.className="bio";
+const text=document.createElement("p");
+text.textContent=bio;
+const copy=document.createElement("button");
+copy.textContent="Copy Bio";
+copy.onclick=async()=>{
+await navigator.clipboard.writeText(bio);
+copy.textContent="Copied!";
+};
+box.appendChild(text);
+box.appendChild(copy);
+results.appendChild(box);
+});
 
-      <div class="two">
-        <div>
-          <label class="t" for="lang">Language</label>
-          <select id="lang">
-            <option>English</option><option>Hinglish</option><option>Hindi</option><option>Marathi</option>
-            <option>Spanish</option><option>French</option><option>Arabic</option>
-          </select>
-        </div>
-        <div>
-          <label class="t" for="len">Length</label>
-          <select id="len"><option value="short">Short</option><option value="medium" selected>Medium</option><option value="long">Long</option></select>
-        </div>
-      </div>
-
-      <div class="row">
-        <input type="checkbox" id="emoji" checked>
-        <label for="emoji">Add emojis</label>
-      </div>
-
-      <button class="go" id="go" type="submit">Generate bios</button>
-      <p class="err" id="err" role="alert"></p>
-    </form>
-
-    <section aria-live="polite">
-      <div class="tabs">
-        <button class="tab" id="tabGen" type="button" aria-pressed="true">Results</button>
-        <button class="tab" id="tabFav" type="button" aria-pressed="false">Saved (0)</button>
-      </div>
-      <div class="head">
-        <h2 id="ptitle">Instagram bios</h2>
-        <small id="plimit
+}catch(error){
+status.textContent="Error: "+error.message+". Check Cloudflare Worker CORS and response.";
+}finally{
+button.disabled=false;
+button.textContent="Generate Bios 🚀";
+}
+});
+</script>
+</body>
+</html>
