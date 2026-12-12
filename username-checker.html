@@ -2,267 +2,291 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#08111f">
-<meta name="description" content="Check Instagram usernames and YouTube handles with YKR Innovations.">
-<title>Username Checker | YKR Innovations</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Username Checker — YKR Innovations</title>
+<meta name="description" content="Check Instagram and YouTube username formats live, get alternative ideas, and open the profile to confirm availability.">
+<meta name="theme-color" content="#07111f">
 <style>
-:root {
-  --bg:#08111f;
-  --panel:#101d30;
-  --panel2:#0b1728;
-  --text:#f4f7fc;
-  --muted:#9eafc5;
-  --accent:#5eead4;
-  --border:#263750;
+:root{
+  color-scheme:dark;
+  --bg:#07111f; --surface:#101d30; --surface2:#0b1728; --border:#253750;
+  --text:#f5f8ff; --muted:#a5b4ca; --accent:#65e6d0; --on-accent:#06221d;
+  --ok:#65e6d0; --bad:#ff8d98; --okbg:#17372f; --badbg:#3a2028; --hover:#17283d;
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    color-scheme:light;
+    --bg:#f1f5fb; --surface:#ffffff; --surface2:#f5f8fd; --border:#cdd8e8;
+    --text:#0d1a2b; --muted:#4a5b73; --accent:#0a7f6c; --on-accent:#ffffff;
+    --ok:#0a6b5b; --bad:#b3263a; --okbg:#d9f2ec; --badbg:#fbe0e4; --hover:#e6edf8;
+  }
 }
 *{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{
-  margin:0;
-  padding:22px;
-  font-family:Inter,system-ui,Arial,sans-serif;
-  background:radial-gradient(circle at top,#152945,var(--bg) 55%);
-  color:var(--text);
+  margin:0;min-height:100vh;
+  padding:max(24px,env(safe-area-inset-top,0px)) 20px max(24px,env(safe-area-inset-bottom,0px));
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent) 14%,var(--bg)) 0%,transparent 55%),var(--bg);
+  background-color:var(--bg);
+  color:var(--text);line-height:1.5;
 }
-main{max-width:760px;margin:45px auto}
-.brand{
-  text-align:center;
-  color:var(--accent);
-  font-size:13px;
-  font-weight:800;
-  letter-spacing:3px;
-}
-h1{
-  text-align:center;
-  font-size:clamp(30px,6vw,46px);
-  margin:18px 0 12px;
-}
-.intro{
-  max-width:560px;
-  margin:auto;
-  text-align:center;
-  color:var(--muted);
-  line-height:1.7;
-}
+a{color:var(--accent)}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.shell{max-width:780px;margin:24px auto}
+.brand{text-align:center;font-size:13px;letter-spacing:.2em;font-weight:800;color:var(--accent)}
+.brand span{color:var(--text)}
+h1{font-size:clamp(34px,7vw,56px);letter-spacing:-.03em;line-height:1.08;margin:16px 0 12px;text-align:center}
+.lead{max-width:560px;margin:0 auto;color:var(--muted);text-align:center}
 .panel{
-  margin-top:35px;
-  padding:clamp(20px,5vw,34px);
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:20px;
-  box-shadow:0 20px 70px #0003;
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  padding:clamp(18px,5vw,34px);margin-top:28px;box-shadow:0 24px 70px #0003;
 }
-label{display:block;font-weight:700;margin-bottom:12px}
-.input-row{display:flex;gap:10px}
-input{
-  min-width:0;
-  flex:1;
-  padding:16px;
-  color:white;
-  background:var(--panel2);
-  border:1px solid var(--border);
-  border-radius:11px;
-  font-size:16px;
+label{display:block;font-weight:700;margin-bottom:10px}
+.field{
+  display:flex;align-items:center;gap:8px;background:var(--surface2);
+  border:1px solid var(--border);border-radius:12px;padding:4px 6px 4px 16px;
 }
-button{
-  padding:15px 22px;
-  border:0;
-  border-radius:11px;
-  background:var(--accent);
-  color:#06221d;
-  font-size:15px;
-  font-weight:800;
-  cursor:pointer;
+.field:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.at{color:var(--muted);font-weight:700}
+input{flex:1;min-width:0;padding:13px 0;background:transparent;border:0;color:var(--text);font-size:17px;outline:none}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;padding-right:6px}
+.btn{
+  cursor:pointer;border:1px solid var(--border);border-radius:10px;padding:10px 14px;
+  background:transparent;color:var(--text);font-weight:700;font-size:14px;
 }
-button:hover{filter:brightness(1.08)}
-input:focus-visible,button:focus-visible,a:focus-visible{
-  outline:3px solid white;
-  outline-offset:3px;
+.btn:hover{background:var(--hover)}
+.hint{font-size:13px;color:var(--muted);margin:10px 0 0}
+.results{display:grid;gap:14px;margin-top:22px}
+.result{padding:20px;background:var(--surface2);border:1px solid var(--border);border-radius:14px}
+.result[data-state="ok"]{border-color:color-mix(in srgb,var(--ok) 55%,var(--border))}
+.result[data-state="bad"]{border-color:color-mix(in srgb,var(--bad) 55%,var(--border))}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.head h2{margin:0;font-size:20px}
+.pill{padding:5px 11px;border-radius:30px;font-size:13px;font-weight:800;background:var(--okbg);color:var(--ok)}
+.pill.bad{background:var(--badbg);color:var(--bad)}
+.rules{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.rules li{display:flex;gap:10px;align-items:baseline}
+.rules .mark{flex:none;width:1.1em;font-weight:800}
+.rules li.ok .mark{color:var(--ok)}
+.rules li.bad{color:var(--text)}
+.rules li.bad .mark{color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.actions a{
+  padding:10px 14px;border:1px solid var(--border);border-radius:10px;
+  text-decoration:none;font-weight:700;font-size:14px;color:var(--text);
 }
-.results{display:grid;gap:15px;margin-top:22px}
-.result{
-  padding:20px;
-  border:1px solid var(--border);
-  border-radius:14px;
-  background:var(--panel2);
+.actions a:hover{background:var(--hover)}
+.sec{margin-top:26px}
+.sec h3{margin:0 0 10px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  cursor:pointer;padding:8px 13px;border-radius:30px;border:1px solid var(--border);
+  background:var(--surface2);color:var(--text);font-size:14px;
 }
-.result h2{margin:0 0 12px;font-size:20px}
-.status{color:var(--accent);font-weight:800}
-.note{font-size:13px;color:var(--muted);line-height:1.7}
-a{color:var(--accent);font-weight:700}
-.disclaimer{
-  margin-top:24px;
-  padding:15px;
-  border-radius:10px;
-  background:#172337;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
+.chip:hover{border-color:var(--accent);background:var(--hover)}
+.empty{color:var(--muted);font-size:14px;margin:0}
+.notice{
+  margin-top:26px;padding:16px;border:1px solid var(--border);background:var(--surface2);
+  border-radius:12px;color:var(--muted);font-size:13px;
 }
-footer{
-  margin:35px 0 10px;
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
+.notice strong{color:var(--text)}
+.toast{
+  position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);
+  background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:30px;
+  font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
 }
-@media(max-width:520px){
-  body{padding:16px}
-  main{margin:25px auto}
-  .input-row{flex-direction:column}
-  button{width:100%}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;margin:32px 0 8px;color:var(--muted);font-size:13px}
+footer a{text-decoration:none}
+@media(max-width:560px){
+  body{padding-left:14px;padding-right:14px}
+  .count{display:none}
 }
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 </head>
-
 <body>
-<main>
-  <div class="brand">YKR INNOVATIONS</div>
-
+<div class="shell">
+<header>
+  <div class="brand">YKR <span>INNOVATIONS</span></div>
   <h1>Username Checker</h1>
+  <p class="lead">See if a handle fits Instagram and YouTube’s rules as you type, then open each profile to confirm it’s free.</p>
+</header>
 
-  <p class="intro">
-    Explore Instagram usernames and YouTube handles.
-    Check username formats and open profile links in one place.
-  </p>
-
-  <section class="panel">
-    <label for="username">Enter a username</label>
-
-    <div class="input-row">
-      <input
-        id="username"
-        type="text"
-        placeholder="Enter username without @"
-        maxlength="30"
-        autocomplete="off"
-        spellcheck="false"
-        aria-describedby="inputHelp"
-      >
-      <button id="checkBtn" type="button">Check Now</button>
+<main>
+<section class="panel">
+  <form id="form" novalidate>
+    <label for="username">Username</label>
+    <div class="field">
+      <span class="at" aria-hidden="true">@</span>
+      <input id="username" type="text" maxlength="31" placeholder="yourbrand" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="hint" autofocus>
+      <span class="count" id="count" aria-hidden="true">0/30</span>
+      <button class="btn" id="clear" type="button" hidden>Clear</button>
     </div>
+    <p class="hint" id="hint">Results update as you type. A leading @ is fine.</p>
+  </form>
 
-    <p id="inputHelp" class="note">
-      Enter a username to check its supported format.
-    </p>
+  <div id="results" class="results" aria-live="polite"></div>
 
-    <div id="results" class="results" aria-live="polite"></div>
+  <div class="sec" id="sugSec" hidden>
+    <h3>Alternatives that pass both platforms</h3>
+    <div class="chips" id="sugs"></div>
+  </div>
 
-    <div class="disclaimer">
-      <strong>Availability notice:</strong>
-      This tool checks username format and opens public profile links.
-      It cannot guarantee whether a username is claimable.
-      Profile pages may be unavailable, reserved, restricted or blocked.
-      Always confirm availability directly on Instagram or YouTube.
-    </div>
-  </section>
+  <div class="sec">
+    <h3>Recent checks</h3>
+    <div class="chips" id="recent"></div>
+    <p class="empty" id="recentEmpty">Handles you check will show up here.</p>
+  </div>
 
-  <footer>
-    YKR Innovations<br>
-    Every Problem, One Solution.
-  </footer>
+  <aside class="notice">
+    <strong>Format isn’t availability.</strong> This page checks spelling rules only. A handle can still be taken, reserved or restricted, so open the profile link and confirm on the platform before you commit.
+  </aside>
+</section>
 </main>
+
+<footer>
+  <a href="https://ykr-innovations.github.io/website/">YKR Innovations</a><br>
+  Every Problem, One Solution.
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 "use strict";
+const $=id=>document.getElementById(id);
+const input=$("username"),results=$("results"),count=$("count"),clearBtn=$("clear");
+const sugSec=$("sugSec"),sugs=$("sugs"),recent=$("recent"),recentEmpty=$("recentEmpty"),toast=$("toast");
 
-const usernameInput = document.getElementById("username");
-const checkButton = document.getElementById("checkBtn");
-const results = document.getElementById("results");
-
-function createElement(tag, className, text) {
-  const element = document.createElement(tag);
-  if (className) element.className = className;
-  if (text !== undefined) element.textContent = text;
-  return element;
+function el(tag,cls,text){
+  const n=document.createElement(tag);
+  if(cls)n.className=cls;
+  if(text!==undefined)n.textContent=text;
+  return n;
 }
+const clean=v=>v.trim().replace(/^@+/,"").toLowerCase();
 
-function createPlatformCard(platform, valid, explanation, url) {
-  const card = createElement("article", "result");
-  const heading = createElement("h2", "", platform);
-
-  const status = createElement(
-    "p",
-    "status",
-    valid ? "Format appears valid" : "Invalid format"
-  );
-
-  const detail = createElement("p", "note", explanation);
-
-  card.append(heading, status, detail);
-
-  if (valid) {
-    const link = createElement("a", "", "Open official profile");
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    card.append(link);
-
-    card.append(
-      createElement(
-        "p",
-        "note",
-        "A profile link does not confirm username availability."
-      )
-    );
+const PLATFORMS=[
+  {
+    name:"Instagram",
+    open:"Open Instagram profile",
+    url:u=>"https://www.instagram.com/"+encodeURIComponent(u)+"/",
+    rules:[
+      ["1–30 characters",u=>u.length>=1&&u.length<=30],
+      ["Only letters, numbers, periods and underscores",u=>/^[a-z0-9._]*$/.test(u)],
+      ["No period at the start or end",u=>!u.startsWith(".")&&!u.endsWith(".")],
+      ["No two periods in a row",u=>!u.includes("..")]
+    ]
+  },
+  {
+    name:"YouTube",
+    open:"Open YouTube handle",
+    url:u=>"https://www.youtube.com/@"+encodeURIComponent(u),
+    rules:[
+      ["3–30 characters",u=>u.length>=3&&u.length<=30],
+      ["Only letters, numbers, underscores, hyphens and periods",u=>/^[a-z0-9._-]*$/.test(u)],
+      ["Starts and ends with a letter or number",u=>/^[a-z0-9]/.test(u)&&/[a-z0-9]$/.test(u)]
+    ]
   }
+];
 
-  results.append(card);
+function evaluate(p,u){
+  const checks=p.rules.map(r=>({label:r[0],pass:r[1](u)}));
+  return{checks,valid:checks.every(c=>c.pass)};
+}
+const validBoth=u=>u&&PLATFORMS.every(p=>evaluate(p,u).valid);
+
+function toast_(msg){
+  toast.textContent=msg;toast.classList.add("show");
+  clearTimeout(toast_.t);toast_.t=setTimeout(()=>toast.classList.remove("show"),1800);
+}
+async function copy(text){
+  try{await navigator.clipboard.writeText(text);toast_("Copied @"+text);}
+  catch(e){
+    try{
+      const t=document.createElement("textarea");t.value=text;document.body.append(t);t.select();
+      document.execCommand("copy");t.remove();toast_("Copied @"+text);
+    }catch(_){toast_("Couldn’t copy. Select the text instead.");}
+  }
 }
 
-function checkUsername() {
+function render(u){
   results.replaceChildren();
-
-  const username = usernameInput.value
-    .trim()
-    .replace(/^@+/, "")
-    .toLowerCase();
-
-  if (!username) {
-    results.append(
-      createElement("p", "note", "Please enter a username first.")
-    );
-    usernameInput.focus();
-    return;
-  }
-
-  const instagramValid =
-    /^[a-z0-9._]{1,30}$/.test(username) &&
-    !username.startsWith(".") &&
-    !username.endsWith(".") &&
-    !username.includes("..");
-
-  const youtubeValid =
-    /^[a-z0-9._-]{3,30}$/i.test(username) &&
-    /^[a-z0-9]/i.test(username) &&
-    /[a-z0-9]$/i.test(username);
-
-  createPlatformCard(
-    "Instagram",
-    instagramValid,
-    instagramValid
-      ? "Username format passes this basic check."
-      : "Use letters, numbers, periods or underscores. Avoid consecutive periods and periods at the beginning or end.",
-    "https://www.instagram.com/" + encodeURIComponent(username) + "/"
-  );
-
-  createPlatformCard(
-    "YouTube",
-    youtubeValid,
-    youtubeValid
-      ? "Handle format passes this basic check. YouTube may still restrict or reserve it."
-      : "Use 3–30 permitted characters. Letters, numbers and supported separators may be allowed.",
-    "https://www.youtube.com/@" + encodeURIComponent(username)
-  );
+  sugSec.hidden=true;
+  if(!u)return;
+  PLATFORMS.forEach(p=>{
+    const r=evaluate(p,u);
+    const card=el("article","result");
+    card.dataset.state=r.valid?"ok":"bad";
+    const head=el("div","head");
+    head.append(el("h2","",p.name),el("span","pill"+(r.valid?"":" bad"),r.valid?"Format valid":"Format invalid"));
+    const list=el("ul","rules");
+    r.checks.forEach(c=>{
+      const li=el("li",c.pass?"ok":"bad");
+      li.append(el("span","mark",c.pass?"✓":"✗"),el("span","",c.label));
+      list.append(li);
+    });
+    card.append(head,list);
+    if(r.valid){
+      const actions=el("div","actions");
+      const a=el("a","",p.open);
+      a.href=p.url(u);a.target="_blank";a.rel="noopener noreferrer";
+      const cp=el("button","btn","Copy @"+u);
+      cp.type="button";cp.addEventListener("click",()=>copy(u));
+      actions.append(a,cp);card.append(actions);
+    }
+    results.append(card);
+  });
+  suggest(u);
 }
 
-checkButton.addEventListener("click", checkUsername);
+function suggest(u){
+  const base=u.replace(/[^a-z0-9]+$/,"").replace(/^[^a-z0-9]+/,"").replace(/\.{2,}/g,".");
+  if(!base)return;
+  const pool=[base+"_official",base+".official","the"+base,"get"+base,base+"hq",base+"_hq",base+"app",base+"online",base+"01",base+"_co",base+".co",base+"_"];
+  const out=[...new Set(pool)].filter(s=>s!==u&&validBoth(s)).slice(0,8);
+  sugs.replaceChildren();
+  out.forEach(s=>{
+    const b=el("button","chip","@"+s);b.type="button";
+    b.addEventListener("click",()=>{input.value=s;update(true);input.focus();});
+    sugs.append(b);
+  });
+  sugSec.hidden=out.length===0;
+}
 
-usernameInput.addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
-    checkUsername();
-  }
-});
+let history=[];
+try{history=JSON.parse(localStorage.getItem("ykr-username-history")||"[]");if(!Array.isArray(history))history=[];}catch(e){history=[];}
+function saveHistory(u){
+  if(!validBoth(u))return;
+  history=[u,...history.filter(h=>h!==u)].slice(0,6);
+  try{localStorage.setItem("ykr-username-history",JSON.stringify(history));}catch(e){}
+  renderHistory();
+}
+function renderHistory(){
+  recent.replaceChildren();
+  history.forEach(h=>{
+    const b=el("button","chip","@"+h);b.type="button";
+    b.addEventListener("click",()=>{input.value=h;update(false);input.focus();});
+    recent.append(b);
+  });
+  recentEmpty.hidden=history.length>0;
+}
+
+let timer;
+function update(save){
+  const u=clean(input.value);
+  count.textContent=Math.min(u.length,99)+"/30";
+  clearBtn.hidden=!input.value;
+  render(u);
+  clearTimeout(timer);
+  if(u&&(save||true))timer=setTimeout(()=>saveHistory(u),1200);
+}
+input.addEventListener("input",()=>update(false));
+$("form").addEventListener("submit",e=>{e.preventDefault();const u=clean(input.value);if(!u){input.focus();return;}render(u);saveHistory(u);});
+clearBtn.addEventListener("click",()=>{input.value="";update(false);input.focus();});
+renderHistory();
 </script>
 </body>
 </html>
