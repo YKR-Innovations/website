@@ -3,106 +3,86 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Username Checker — YKR Innovations</title>
-<meta name="description" content="Check Instagram and YouTube username formats live, get alternative ideas, and open the profile to confirm availability.">
 <meta name="theme-color" content="#07111f">
+<meta name="description" content="Check Instagram username and YouTube handle formats, explore username ideas, and open profile links with YKR Innovations.">
+<title>Username Checker — YKR Innovations</title>
+
 <style>
 :root{
-  color-scheme:dark;
-  --bg:#07111f; --surface:#101d30; --surface2:#0b1728; --border:#253750;
-  --text:#f5f8ff; --muted:#a5b4ca; --accent:#65e6d0; --on-accent:#06221d;
-  --ok:#65e6d0; --bad:#ff8d98; --okbg:#17372f; --badbg:#3a2028; --hover:#17283d;
+ color-scheme:dark;
+ --bg:#07111f;--surface:#101d30;--surface2:#0b1728;
+ --border:#253750;--text:#f5f8ff;--muted:#a5b4ca;
+ --accent:#65e6d0;--ok:#65e6d0;--bad:#ff8d98;
+ --okbg:#17372f;--badbg:#3a2028;--hover:#17283d;
 }
-@media (prefers-color-scheme:light){
-  :root:not([data-theme="dark"]){
-    color-scheme:light;
-    --bg:#f1f5fb; --surface:#ffffff; --surface2:#f5f8fd; --border:#cdd8e8;
-    --text:#0d1a2b; --muted:#4a5b73; --accent:#0a7f6c; --on-accent:#ffffff;
-    --ok:#0a6b5b; --bad:#b3263a; --okbg:#d9f2ec; --badbg:#fbe0e4; --hover:#e6edf8;
-  }
+@media(prefers-color-scheme:light){
+ :root:not([data-theme="dark"]){
+  color-scheme:light;
+  --bg:#f1f5fb;--surface:#fff;--surface2:#f5f8fd;
+  --border:#cdd8e8;--text:#0d1a2b;--muted:#4a5b73;
+  --accent:#0a7f6c;--ok:#0a6b5b;--bad:#b3263a;
+  --okbg:#d9f2ec;--badbg:#fbe0e4;--hover:#e6edf8;
+ }
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{
-  margin:0;min-height:100vh;
-  padding:max(24px,env(safe-area-inset-top,0px)) 20px max(24px,env(safe-area-inset-bottom,0px));
-  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
-  background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent) 14%,var(--bg)) 0%,transparent 55%),var(--bg);
-  background-color:var(--bg);
-  color:var(--text);line-height:1.5;
+ margin:0;min-height:100vh;padding:24px 20px;
+ font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+ background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent) 14%,var(--bg)),transparent 55%),var(--bg);
+ color:var(--text);line-height:1.5
 }
-a{color:var(--accent)}
 button,input{font:inherit}
+a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .shell{max-width:780px;margin:24px auto}
 .brand{text-align:center;font-size:13px;letter-spacing:.2em;font-weight:800;color:var(--accent)}
 .brand span{color:var(--text)}
-h1{font-size:clamp(34px,7vw,56px);letter-spacing:-.03em;line-height:1.08;margin:16px 0 12px;text-align:center}
-.lead{max-width:560px;margin:0 auto;color:var(--muted);text-align:center}
-.panel{
-  background:var(--surface);border:1px solid var(--border);border-radius:20px;
-  padding:clamp(18px,5vw,34px);margin-top:28px;box-shadow:0 24px 70px #0003;
-}
+h1{text-align:center;font-size:clamp(34px,7vw,56px);letter-spacing:-.03em;line-height:1.08;margin:16px 0 12px}
+.lead{max-width:560px;margin:auto;color:var(--muted);text-align:center}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:clamp(18px,5vw,34px);margin-top:28px;box-shadow:0 24px 70px #0003}
 label{display:block;font-weight:700;margin-bottom:10px}
-.field{
-  display:flex;align-items:center;gap:8px;background:var(--surface2);
-  border:1px solid var(--border);border-radius:12px;padding:4px 6px 4px 16px;
-}
-.field:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.field{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:4px 6px 4px 16px}
+.field:focus-within{border-color:var(--accent)}
 .at{color:var(--muted);font-weight:700}
 input{flex:1;min-width:0;padding:13px 0;background:transparent;border:0;color:var(--text);font-size:17px;outline:none}
-.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;padding-right:6px}
-.btn{
-  cursor:pointer;border:1px solid var(--border);border-radius:10px;padding:10px 14px;
-  background:transparent;color:var(--text);font-weight:700;font-size:14px;
-}
+.count{font-size:13px;color:var(--muted);padding-right:6px}
+.btn{cursor:pointer;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:transparent;color:var(--text);font-weight:700;font-size:14px}
 .btn:hover{background:var(--hover)}
+.primary{background:var(--accent);color:#06221d;border-color:var(--accent)}
 .hint{font-size:13px;color:var(--muted);margin:10px 0 0}
 .results{display:grid;gap:14px;margin-top:22px}
 .result{padding:20px;background:var(--surface2);border:1px solid var(--border);border-radius:14px}
-.result[data-state="ok"]{border-color:color-mix(in srgb,var(--ok) 55%,var(--border))}
-.result[data-state="bad"]{border-color:color-mix(in srgb,var(--bad) 55%,var(--border))}
 .head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .head h2{margin:0;font-size:20px}
 .pill{padding:5px 11px;border-radius:30px;font-size:13px;font-weight:800;background:var(--okbg);color:var(--ok)}
 .pill.bad{background:var(--badbg);color:var(--bad)}
 .rules{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-size:14px;color:var(--muted)}
 .rules li{display:flex;gap:10px;align-items:baseline}
-.rules .mark{flex:none;width:1.1em;font-weight:800}
+.mark{flex:none;width:1.1em;font-weight:800}
 .rules li.ok .mark{color:var(--ok)}
 .rules li.bad{color:var(--text)}
 .rules li.bad .mark{color:var(--bad)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.actions a{
-  padding:10px 14px;border:1px solid var(--border);border-radius:10px;
-  text-decoration:none;font-weight:700;font-size:14px;color:var(--text);
-}
+.actions a,.actions button{padding:10px 14px;border:1px solid var(--border);border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;color:var(--text)}
 .actions a:hover{background:var(--hover)}
 .sec{margin-top:26px}
 .sec h3{margin:0 0 10px;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{
-  cursor:pointer;padding:8px 13px;border-radius:30px;border:1px solid var(--border);
-  background:var(--surface2);color:var(--text);font-size:14px;
-}
+.chip{cursor:pointer;padding:8px 13px;border-radius:30px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:14px}
 .chip:hover{border-color:var(--accent);background:var(--hover)}
 .empty{color:var(--muted);font-size:14px;margin:0}
-.notice{
-  margin-top:26px;padding:16px;border:1px solid var(--border);background:var(--surface2);
-  border-radius:12px;color:var(--muted);font-size:13px;
-}
+.notice{margin-top:26px;padding:16px;border:1px solid var(--border);background:var(--surface2);border-radius:12px;color:var(--muted);font-size:13px}
 .notice strong{color:var(--text)}
-.toast{
-  position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);
-  background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:30px;
-  font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
-}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--accent);color:#06221d;padding:10px 16px;border-radius:30px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 footer{text-align:center;margin:32px 0 8px;color:var(--muted);font-size:13px}
 footer a{text-decoration:none}
 @media(max-width:560px){
-  body{padding-left:14px;padding-right:14px}
-  .count{display:none}
+ body{padding:14px}
+ .field{flex-wrap:wrap;padding:8px 12px}
+ input{flex-basis:calc(100% - 35px)}
+ .count{display:none}
+ .field button{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
@@ -110,46 +90,50 @@ footer a{text-decoration:none}
 <body>
 <div class="shell">
 <header>
-  <div class="brand">YKR <span>INNOVATIONS</span></div>
-  <h1>Username Checker</h1>
-  <p class="lead">See if a handle fits Instagram and YouTube’s rules as you type, then open each profile to confirm it’s free.</p>
+ <div class="brand">YKR <span>INNOVATIONS</span></div>
+ <h1>Username Checker</h1>
+ <p class="lead">Check username formats for Instagram and YouTube, explore ideas, and open profile links in one place.</p>
 </header>
 
 <main>
 <section class="panel">
-  <form id="form" novalidate>
-    <label for="username">Username</label>
-    <div class="field">
-      <span class="at" aria-hidden="true">@</span>
-      <input id="username" type="text" maxlength="31" placeholder="yourbrand" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="hint" autofocus>
-      <span class="count" id="count" aria-hidden="true">0/30</span>
-      <button class="btn" id="clear" type="button" hidden>Clear</button>
-    </div>
-    <p class="hint" id="hint">Results update as you type. A leading @ is fine.</p>
-  </form>
-
-  <div id="results" class="results" aria-live="polite"></div>
-
-  <div class="sec" id="sugSec" hidden>
-    <h3>Alternatives that pass both platforms</h3>
-    <div class="chips" id="sugs"></div>
+ <form id="form" novalidate>
+  <label for="username">Choose a username</label>
+  <div class="field">
+   <span class="at" aria-hidden="true">@</span>
+   <input id="username" maxlength="30" placeholder="yourbrand" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="hint">
+   <span class="count" id="count">0/30</span>
+   <button class="btn" id="clear" type="button" hidden>Clear</button>
+   <button class="btn primary" type="submit">Check</button>
   </div>
+  <p class="hint" id="hint">Results update as you type. A leading @ is accepted.</p>
+ </form>
 
-  <div class="sec">
-    <h3>Recent checks</h3>
-    <div class="chips" id="recent"></div>
-    <p class="empty" id="recentEmpty">Handles you check will show up here.</p>
+ <div id="results" class="results" aria-live="polite"></div>
+
+ <section class="sec" id="sugSec" hidden>
+  <h3>Username ideas (format checked only)</h3>
+  <div class="chips" id="sugs"></div>
+ </section>
+
+ <section class="sec">
+  <div class="head">
+   <h3>Recent checks</h3>
+   <button class="btn" id="clearHistory" type="button">Clear history</button>
   </div>
+  <div class="chips" id="recent"></div>
+  <p class="empty" id="recentEmpty">Your recent checks are stored only in this browser.</p>
+ </section>
 
-  <aside class="notice">
-    <strong>Format isn’t availability.</strong> This page checks spelling rules only. A handle can still be taken, reserved or restricted, so open the profile link and confirm on the platform before you commit.
-  </aside>
+ <aside class="notice">
+  <strong>Important:</strong> This tool validates username syntax. It does not verify live availability. A handle can be taken, reserved, restricted or unavailable even if its profile does not load. Confirm directly on the platform before claiming it. Recent checks are stored locally in your browser.
+ </aside>
 </section>
 </main>
 
 <footer>
-  <a href="https://ykr-innovations.github.io/website/">YKR Innovations</a><br>
-  Every Problem, One Solution.
+ <a href="https://ykr-innovations.github.io/website/">YKR Innovations</a><br>
+ Every Problem, One Solution.
 </footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -157,135 +141,132 @@ footer a{text-decoration:none}
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const input=$("username"),results=$("results"),count=$("count"),clearBtn=$("clear");
-const sugSec=$("sugSec"),sugs=$("sugs"),recent=$("recent"),recentEmpty=$("recentEmpty"),toast=$("toast");
+const input=$("username"),results=$("results"),count=$("count");
+const clearBtn=$("clear"),sugSec=$("sugSec"),sugs=$("sugs");
+const recent=$("recent"),recentEmpty=$("recentEmpty"),toast=$("toast");
 
 function el(tag,cls,text){
-  const n=document.createElement(tag);
-  if(cls)n.className=cls;
-  if(text!==undefined)n.textContent=text;
-  return n;
+ const n=document.createElement(tag);
+ if(cls)n.className=cls;
+ if(text!==undefined)n.textContent=text;
+ return n;
 }
-const clean=v=>v.trim().replace(/^@+/,"").toLowerCase();
+function clean(v){return v.trim().replace(/^@+/,"").toLowerCase()}
 
-const PLATFORMS=[
-  {
-    name:"Instagram",
-    open:"Open Instagram profile",
-    url:u=>"https://www.instagram.com/"+encodeURIComponent(u)+"/",
-    rules:[
-      ["1–30 characters",u=>u.length>=1&&u.length<=30],
-      ["Only letters, numbers, periods and underscores",u=>/^[a-z0-9._]*$/.test(u)],
-      ["No period at the start or end",u=>!u.startsWith(".")&&!u.endsWith(".")],
-      ["No two periods in a row",u=>!u.includes("..")]
-    ]
-  },
-  {
-    name:"YouTube",
-    open:"Open YouTube handle",
-    url:u=>"https://www.youtube.com/@"+encodeURIComponent(u),
-    rules:[
-      ["3–30 characters",u=>u.length>=3&&u.length<=30],
-      ["Only letters, numbers, underscores, hyphens and periods",u=>/^[a-z0-9._-]*$/.test(u)],
-      ["Starts and ends with a letter or number",u=>/^[a-z0-9]/.test(u)&&/[a-z0-9]$/.test(u)]
-    ]
-  }
+const platforms=[
+ {name:"Instagram",url:u=>"https://www.instagram.com/"+encodeURIComponent(u)+"/",
+ rules:[
+  ["1–30 characters",u=>u.length>=1&&u.length<=30],
+  ["Letters, numbers, periods and underscores only",u=>/^[a-z0-9._]*$/.test(u)],
+  ["No leading or trailing period",u=>!u.startsWith(".")&&!u.endsWith(".")],
+  ["No consecutive periods",u=>!u.includes("..")]
+ ]},
+ {name:"YouTube",url:u=>"https://www.youtube.com/@"+encodeURIComponent(u),
+ rules:[
+  ["3–30 characters",u=>u.length>=3&&u.length<=30],
+  ["Permitted letters, numbers and separators",u=>/^[a-z0-9._-]*$/i.test(u)],
+  ["Starts and ends with a letter or number",u=>/^[a-z0-9]/i.test(u)&&/[a-z0-9]$/i.test(u)]
+ ]}
 ];
 
 function evaluate(p,u){
-  const checks=p.rules.map(r=>({label:r[0],pass:r[1](u)}));
-  return{checks,valid:checks.every(c=>c.pass)};
+ const checks=p.rules.map(([label,fn])=>({label,pass:fn(u)}));
+ return{checks,valid:checks.every(c=>c.pass)};
 }
-const validBoth=u=>u&&PLATFORMS.every(p=>evaluate(p,u).valid);
-
-function toast_(msg){
-  toast.textContent=msg;toast.classList.add("show");
-  clearTimeout(toast_.t);toast_.t=setTimeout(()=>toast.classList.remove("show"),1800);
+function validBoth(u){return platforms.every(p=>evaluate(p,u).valid)}
+function showToast(message){
+ toast.textContent=message;toast.classList.add("show");
+ clearTimeout(showToast.timer);
+ showToast.timer=setTimeout(()=>toast.classList.remove("show"),1800);
 }
-async function copy(text){
-  try{await navigator.clipboard.writeText(text);toast_("Copied @"+text);}
-  catch(e){
-    try{
-      const t=document.createElement("textarea");t.value=text;document.body.append(t);t.select();
-      document.execCommand("copy");t.remove();toast_("Copied @"+text);
-    }catch(_){toast_("Couldn’t copy. Select the text instead.");}
-  }
+async function copyText(text){
+ try{
+  await navigator.clipboard.writeText(text);
+  showToast("Copied @"+text);
+ }catch(e){
+  showToast("Copy unavailable. Please copy manually.");
+ }
 }
-
-function render(u){
-  results.replaceChildren();
-  sugSec.hidden=true;
-  if(!u)return;
-  PLATFORMS.forEach(p=>{
-    const r=evaluate(p,u);
-    const card=el("article","result");
-    card.dataset.state=r.valid?"ok":"bad";
-    const head=el("div","head");
-    head.append(el("h2","",p.name),el("span","pill"+(r.valid?"":" bad"),r.valid?"Format valid":"Format invalid"));
-    const list=el("ul","rules");
-    r.checks.forEach(c=>{
-      const li=el("li",c.pass?"ok":"bad");
-      li.append(el("span","mark",c.pass?"✓":"✗"),el("span","",c.label));
-      list.append(li);
-    });
-    card.append(head,list);
-    if(r.valid){
-      const actions=el("div","actions");
-      const a=el("a","",p.open);
-      a.href=p.url(u);a.target="_blank";a.rel="noopener noreferrer";
-      const cp=el("button","btn","Copy @"+u);
-      cp.type="button";cp.addEventListener("click",()=>copy(u));
-      actions.append(a,cp);card.append(actions);
-    }
-    results.append(card);
-  });
-  suggest(u);
+function renderPlatform(p,u){
+ const r=evaluate(p,u),card=el("article","result");
+ const head=el("div","head");
+ head.append(el("h2","",p.name),
+ el("span","pill"+(r.valid?"":" bad"),r.valid?"Format valid":"Format invalid"));
+ const list=el("ul","rules");
+ r.checks.forEach(c=>{
+  const li=el("li",c.pass?"ok":"bad");
+  li.append(el("span","mark",c.pass?"✓":"✗"),el("span","",c.label));
+  list.append(li);
+ });
+ card.append(head,list);
+ if(r.valid){
+  const actions=el("div","actions");
+  const a=el("a","", "Open official profile");
+  a.href=p.url(u);a.target="_blank";a.rel="noopener noreferrer";
+  const cp=el("button","btn","Copy @"+u);cp.type="button";
+  cp.addEventListener("click",()=>copyText(u));
+  actions.append(a,cp);card.append(actions);
+ }
+ results.append(card);
 }
-
 function suggest(u){
-  const base=u.replace(/[^a-z0-9]+$/,"").replace(/^[^a-z0-9]+/,"").replace(/\.{2,}/g,".");
-  if(!base)return;
-  const pool=[base+"_official",base+".official","the"+base,"get"+base,base+"hq",base+"_hq",base+"app",base+"online",base+"01",base+"_co",base+".co",base+"_"];
-  const out=[...new Set(pool)].filter(s=>s!==u&&validBoth(s)).slice(0,8);
-  sugs.replaceChildren();
-  out.forEach(s=>{
-    const b=el("button","chip","@"+s);b.type="button";
-    b.addEventListener("click",()=>{input.value=s;update(true);input.focus();});
-    sugs.append(b);
-  });
-  sugSec.hidden=out.length===0;
+ const base=u.replace(/^[^a-z0-9]+/,"").replace(/[^a-z0-9]+$/,"");
+ const ideas=[base+"_official",base+".official","the"+base,"get"+base,
+ base+"hq",base+"_hq",base+"app",base+"online",base+"01",base+"_co"];
+ const list=[...new Set(ideas)].filter(s=>s&&s!==u&&validBoth(s)).slice(0,8);
+ sugs.replaceChildren();
+ list.forEach(s=>{
+  const b=el("button","chip","@"+s);b.type="button";
+  b.addEventListener("click",()=>{input.value=s;update();input.focus()});
+  sugs.append(b);
+ });
+ sugSec.hidden=!list.length;
 }
 
 let history=[];
-try{history=JSON.parse(localStorage.getItem("ykr-username-history")||"[]");if(!Array.isArray(history))history=[];}catch(e){history=[];}
+try{
+ const saved=JSON.parse(localStorage.getItem("ykr-username-history")||"[]");
+ if(Array.isArray(saved))history=saved.filter(x=>typeof x==="string").slice(0,8);
+}catch(e){history=[]}
+
 function saveHistory(u){
-  if(!validBoth(u))return;
-  history=[u,...history.filter(h=>h!==u)].slice(0,6);
-  try{localStorage.setItem("ykr-username-history",JSON.stringify(history));}catch(e){}
-  renderHistory();
+ if(!u||!validBoth(u))return;
+ history=[u,...history.filter(h=>h!==u)].slice(0,8);
+ try{localStorage.setItem("ykr-username-history",JSON.stringify(history))}catch(e){}
+ renderHistory();
 }
 function renderHistory(){
-  recent.replaceChildren();
-  history.forEach(h=>{
-    const b=el("button","chip","@"+h);b.type="button";
-    b.addEventListener("click",()=>{input.value=h;update(false);input.focus();});
-    recent.append(b);
-  });
-  recentEmpty.hidden=history.length>0;
+ recent.replaceChildren();
+ history.forEach(h=>{
+  const b=el("button","chip","@"+h);b.type="button";
+  b.addEventListener("click",()=>{input.value=h;update();input.focus()});
+  recent.append(b);
+ });
+ recentEmpty.hidden=history.length>0;
 }
-
-let timer;
-function update(save){
-  const u=clean(input.value);
-  count.textContent=Math.min(u.length,99)+"/30";
-  clearBtn.hidden=!input.value;
-  render(u);
-  clearTimeout(timer);
-  if(u&&(save||true))timer=setTimeout(()=>saveHistory(u),1200);
+function update(){
+ const u=clean(input.value);
+ count.textContent=u.length+"/30";
+ clearBtn.hidden=!input.value;
+ results.replaceChildren();
+ sugSec.hidden=true;
+ if(u){platforms.forEach(p=>renderPlatform(p,u));suggest(u)}
 }
-input.addEventListener("input",()=>update(false));
-$("form").addEventListener("submit",e=>{e.preventDefault();const u=clean(input.value);if(!u){input.focus();return;}render(u);saveHistory(u);});
-clearBtn.addEventListener("click",()=>{input.value="";update(false);input.focus();});
+input.addEventListener("input",update);
+$("form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const u=clean(input.value);
+ if(!u){input.focus();showToast("Enter a username first");return}
+ update();saveHistory(u);
+});
+clearBtn.addEventListener("click",()=>{
+ input.value="";update();input.focus();
+});
+$("clearHistory").addEventListener("click",()=>{
+ history=[];
+ try{localStorage.removeItem("ykr-username-history")}catch(e){}
+ renderHistory();showToast("Recent checks cleared");
+});
 renderHistory();
 </script>
 </body>
