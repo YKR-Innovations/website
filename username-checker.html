@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08111f">
+<meta name="description" content="Check Instagram usernames and YouTube handles with YKR Innovations.">
+<title>Username Checker | YKR Innovations</title>
+
+<style>
+:root {
+  --bg:#08111f;
+  --panel:#101d30;
+  --panel2:#0b1728;
+  --text:#f4f7fc;
+  --muted:#9eafc5;
+  --accent:#5eead4;
+  --border:#263750;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:22px;
+  font-family:Inter,system-ui,Arial,sans-serif;
+  background:radial-gradient(circle at top,#152945,var(--bg) 55%);
+  color:var(--text);
+}
+main{max-width:760px;margin:45px auto}
+.brand{
+  text-align:center;
+  color:var(--accent);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:3px;
+}
+h1{
+  text-align:center;
+  font-size:clamp(30px,6vw,46px);
+  margin:18px 0 12px;
+}
+.intro{
+  max-width:560px;
+  margin:auto;
+  text-align:center;
+  color:var(--muted);
+  line-height:1.7;
+}
+.panel{
+  margin-top:35px;
+  padding:clamp(20px,5vw,34px);
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:20px;
+  box-shadow:0 20px 70px #0003;
+}
+label{display:block;font-weight:700;margin-bottom:12px}
+.input-row{display:flex;gap:10px}
+input{
+  min-width:0;
+  flex:1;
+  padding:16px;
+  color:white;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:11px;
+  font-size:16px;
+}
+button{
+  padding:15px 22px;
+  border:0;
+  border-radius:11px;
+  background:var(--accent);
+  color:#06221d;
+  font-size:15px;
+  font-weight:800;
+  cursor:pointer;
+}
+button:hover{filter:brightness(1.08)}
+input:focus-visible,button:focus-visible,a:focus-visible{
+  outline:3px solid white;
+  outline-offset:3px;
+}
+.results{display:grid;gap:15px;margin-top:22px}
+.result{
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--panel2);
+}
+.result h2{margin:0 0 12px;font-size:20px}
+.status{color:var(--accent);font-weight:800}
+.note{font-size:13px;color:var(--muted);line-height:1.7}
+a{color:var(--accent);font-weight:700}
+.disclaimer{
+  margin-top:24px;
+  padding:15px;
+  border-radius:10px;
+  background:#172337;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+footer{
+  margin:35px 0 10px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+@media(max-width:520px){
+  body{padding:16px}
+  main{margin:25px auto}
+  .input-row{flex-direction:column}
+  button{width:100%}
+}
+</style>
+</head>
+
+<body>
+<main>
+  <div class="brand">YKR INNOVATIONS</div>
+
+  <h1>Username Checker</h1>
+
+  <p class="intro">
+    Explore Instagram usernames and YouTube handles.
+    Check username formats and open profile links in one place.
+  </p>
+
+  <section class="panel">
+    <label for="username">Enter a username</label>
+
+    <div class="input-row">
+      <input
+        id="username"
+        type="text"
+        placeholder="Enter username without @"
+        maxlength="30"
+        autocomplete="off"
+        spellcheck="false"
+        aria-describedby="inputHelp"
+      >
+      <button id="checkBtn" type="button">Check Now</button>
+    </div>
+
+    <p id="inputHelp" class="note">
+      Enter a username to check its supported format.
+    </p>
+
+    <div id="results" class="results" aria-live="polite"></div>
+
+    <div class="disclaimer">
+      <strong>Availability notice:</strong>
+      This tool checks username format and opens public profile links.
+      It cannot guarantee whether a username is claimable.
+      Profile pages may be unavailable, reserved, restricted or blocked.
+      Always confirm availability directly on Instagram or YouTube.
+    </div>
+  </section>
+
+  <footer>
+    YKR Innovations<br>
+    Every Problem, One Solution.
+  </footer>
+</main>
+
+<script>
+"use strict";
+
+const usernameInput = document.getElementById("username");
+const checkButton = document.getElementById("checkBtn");
+const results = document.getElementById("results");
+
+function createElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function createPlatformCard(platform, valid, explanation, url) {
+  const card = createElement("article", "result");
+  const heading = createElement("h2", "", platform);
+
+  const status = createElement(
+    "p",
+    "status",
+    valid ? "Format appears valid" : "Invalid format"
+  );
+
+  const detail = createElement("p", "note", explanation);
+
+  card.append(heading, status, detail);
+
+  if (valid) {
+    const link = createElement("a", "", "Open official profile");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    card.append(link);
+
+    card.append(
+      createElement(
+        "p",
+        "note",
+        "A profile link does not confirm username availability."
+      )
+    );
+  }
+
+  results.append(card);
+}
+
+function checkUsername() {
+  results.replaceChildren();
+
+  const username = usernameInput.value
+    .trim()
+    .replace(/^@+/, "")
+    .toLowerCase();
+
+  if (!username) {
+    results.append(
+      createElement("p", "note", "Please enter a username first.")
+    );
+    usernameInput.focus();
+    return;
+  }
+
+  const instagramValid =
+    /^[a-z0-9._]{1,30}$/.test(username) &&
+    !username.startsWith(".") &&
+    !username.endsWith(".") &&
+    !username.includes("..");
+
+  const youtubeValid =
+    /^[a-z0-9._-]{3,30}$/i.test(username) &&
+    /^[a-z0-9]/i.test(username) &&
+    /[a-z0-9]$/i.test(username);
+
+  createPlatformCard(
+    "Instagram",
+    instagramValid,
+    instagramValid
+      ? "Username format passes this basic check."
+      : "Use letters, numbers, periods or underscores. Avoid consecutive periods and periods at the beginning or end.",
+    "https://www.instagram.com/" + encodeURIComponent(username) + "/"
+  );
+
+  createPlatformCard(
+    "YouTube",
+    youtubeValid,
+    youtubeValid
+      ? "Handle format passes this basic check. YouTube may still restrict or reserve it."
+      : "Use 3–30 permitted characters. Letters, numbers and supported separators may be allowed.",
+    "https://www.youtube.com/@" + encodeURIComponent(username)
+  );
+}
+
+checkButton.addEventListener("click", checkUsername);
+
+usernameInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    checkUsername();
+  }
+});
+</script>
+</body>
+</html>
