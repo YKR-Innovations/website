@@ -2,260 +2,181 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>YKR Innovations - Bio Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YKR Innovations | Bio Generator</title>
+<meta name="description" content="Generate social media bios instantly for your brand and niche. Free bio generator.">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#182033}
-.wrap{max-width:850px;margin:25px auto;padding:15px}
-header{text-align:center;margin-bottom:22px}
-.logo{color:#6554e8;font-weight:bold}
-h1{font-size:35px;margin:10px 0}
-p{color:#687386}
-.card{background:#fff;padding:25px;border-radius:18px;box-shadow:0 8px 30px #0000000b}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-label{display:block;font-weight:bold;margin-bottom:7px;font-size:14px}
-input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-size:16px;background:white}
-.full{grid-column:1/-1}
-button{padding:12px 16px;border:0;border-radius:9px;font-weight:bold;cursor:pointer}
-.primary{background:#6554e8;color:white}
-.secondary{background:#efedff;color:#5141d2}
-.generate{width:100%;margin-top:20px;font-size:17px}
-.check{display:flex;gap:8px;align-items:center;margin-top:15px}
-.check input{width:auto}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-.bio{background:white;border:1px solid #e4e7f0;border-radius:13px;padding:18px;margin:12px 0}
-.bio p{white-space:pre-wrap;line-height:1.6;color:#182033}
-.bio button{margin-right:7px;margin-top:5px}
-footer{text-align:center;padding:25px;color:#888}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.wrap{padding:12px}}
+body{
+ margin:0;background:#f5f6fa;color:#171923;
+ font-family:Arial,sans-serif;padding:20px
+}
+.container{
+ max-width:650px;margin:35px auto;background:white;
+ padding:30px;border-radius:18px;
+ box-shadow:0 8px 35px #00000010
+}
+.logo{text-align:center;color:#6554e8;font-weight:bold;font-size:14px}
+h1{text-align:center;font-size:30px;margin:12px 0}
+.subtitle{text-align:center;color:#777;margin-bottom:28px}
+label{display:block;font-weight:600;margin:18px 0 8px}
+input,select{
+ width:100%;padding:14px;border:1px solid #ddd;
+ border-radius:10px;font-size:16px;background:white
+}
+button{
+ width:100%;padding:15px;border:0;border-radius:10px;
+ background:#6554e8;color:white;font-size:16px;
+ font-weight:bold;cursor:pointer;margin-top:22px
+}
+button:hover{opacity:.9}
+.result{
+ margin-top:20px;background:#f8f8ff;border:1px solid #e5e2ff;
+ border-radius:12px;padding:16px;display:none
+}
+.bio{white-space:pre-wrap;line-height:1.6}
+.copy{
+ background:#222;color:white;padding:10px;margin-top:12px;
+ border-radius:8px;font-size:14px
+}
+footer{text-align:center;color:#888;font-size:12px;margin-top:25px}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<div class="logo">YKR INNOVATIONS</div>
-<h1>✨ Bio Generator</h1>
-<p>Create catchy social media bios instantly. Free, no API.</p>
-</header>
 
-<div class="card">
-<div class="grid">
-<div>
-<label>Name</label>
-<input id="name" placeholder="Your name">
-</div>
-<div>
-<label>Platform</label>
-<select id="platform">
-<option>Instagram</option>
-<option>TikTok</option>
-<option>Facebook</option>
-<option>YouTube</option>
-<option>LinkedIn</option>
-</select>
-</div>
-<div>
-<label>Niche / Profession</label>
-<input id="niche" placeholder="Fitness, creator, business">
-</div>
-<div>
-<label>Tone</label>
-<select id="tone">
-<option>Creative</option>
-<option>Professional</option>
-<option>Funny</option>
-<option>Motivational</option>
-<option>Minimalist</option>
-<option>Confident</option>
-<option>Friendly</option>
-<option>Luxury</option>
-</select>
-</div>
-<div>
-<label>Audience</label>
-<input id="audience" placeholder="Who do you help?">
-</div>
-<div>
-<label>Call to action</label>
-<select id="cta">
-<option>Follow my journey</option>
-<option>DM for collaborations</option>
-<option>Join my community</option>
-<option>Explore my content</option>
-<option>Contact me below</option>
-<option>Let's connect</option>
-<option>Check the link below</option>
-<option value="">No CTA</option>
-</select>
-</div>
-<div class="full">
-<label>Number of bios</label>
-<select id="count">
-<option value="5">5 Bios</option>
-<option value="10">10 Bios</option>
-<option value="25">25 Bios</option>
-<option value="50">50 Bios</option>
-</select>
-</div>
-</div>
+<div class="container">
+ <div class="logo">YKR INNOVATIONS</div>
+ <h1>Bio Generator</h1>
+ <p class="subtitle">Create an engaging social media bio in seconds.</p>
 
-<label class="check">
-<input type="checkbox" id="emoji" checked>
-Include emojis
-</label>
-<button class="primary generate" onclick="generate()">Generate Bios</button>
-</div>
+ <label for="brand">Brand / Name</label>
+ <input id="brand" placeholder="Enter your brand or name">
 
-<div class="toolbar" id="toolbar" style="display:none">
-<button class="secondary" onclick="copyAll()">Copy All Bios</button>
-<button class="secondary" onclick="generate()">Regenerate</button>
-<span id="status"></span>
-</div>
+ <label for="niche">Select Niche</label>
+ <select id="niche">
+  <option value="Lifestyle">Lifestyle</option>
+  <option value="Fashion & Beauty">Fashion & Beauty</option>
+  <option value="Health & Wellness">Health & Wellness</option>
+  <option value="Fitness">Fitness</option>
+  <option value="Business">Business</option>
+  <option value="Digital Marketing">Digital Marketing</option>
+  <option value="Technology">Technology</option>
+  <option value="Travel">Travel</option>
+  <option value="Food">Food</option>
+  <option value="Parenting">Parenting</option>
+  <option value="Education">Education</option>
+  <option value="Entertainment">Entertainment</option>
+  <option value="Gaming">Gaming</option>
+  <option value="Personal Blog">Personal Blog</option>
+  <option value="Photography">Photography</option>
+  <option value="Motivation">Motivation</option>
+ </select>
 
-<div id="results"></div>
-<footer>Free • No API • No Login • Works in your browser</footer>
+ <label for="language">Language</label>
+ <select id="language">
+  <option value="English">English</option>
+  <option value="Hindi">Hindi</option>
+  <option value="Marathi">Marathi</option>
+  <option value="Spanish">Spanish</option>
+  <option value="French">French</option>
+  <option value="German">German</option>
+  <option value="Portuguese">Portuguese</option>
+  <option value="Arabic">Arabic</option>
+  <option value="Japanese">Japanese</option>
+ </select>
+
+ <button onclick="generateBios()">Generate Bio</button>
+
+ <div id="results"></div>
+ <footer>Free Bio Generator · No API · No Login</footer>
 </div>
 
 <script>
-const openers=[
-"Creating a life around","Passionate about","Here to inspire through",
-"Making every day about","Sharing my love for","Building something with",
-"Your daily dose of","Exploring the world of","Turning dreams into",
-"Making magic with","Living and learning through","Fueled by",
-"Finding beauty in","On a journey toward","Dedicated to",
-"Curating moments of","Bringing you","Documenting my love for",
-"Helping people discover","Making ideas happen with",
-"Welcome to my world of","Always chasing","Growing through",
-"Creating content about","Making memories with",
-"Discovering more about","Making things better with",
-"Driven by","Inspired by","Focused on"
-];
-
-const topics=[
-"creativity","good vibes","new adventures","big dreams","fresh ideas",
-"personal growth","positive energy","beautiful moments","bold moves",
-"authentic living","smart solutions","everyday inspiration","style",
-"meaningful connections","fun and discovery","progress","curiosity",
-"purposeful living","stories","community","passion","learning",
-"new possibilities","happy thoughts","creative experiments",
-"making a difference","ideas that matter","inspiration","real life",
-"self improvement"
-];
-
-const endings=[
-"Let's grow together","Follow my journey","Stay inspired",
-"Come along for the ride","Let's connect","More coming soon",
-"Thanks for being here","Join the conversation",
-"Follow for more","Let's make it happen","Glad you're here",
-"See you around","Let's create something","Keep growing",
-"Your support means everything","Open to opportunities",
-"Make yourself at home","One day at a time",
-"Let's turn ideas into action","Welcome to my community"
-];
-
-const toneLines={
-Creative:["Creative mind","Ideas into reality","Imagination at work","Making things differently"],
-Professional:["Building with purpose","Professional mindset","Focused on quality","Expertise and integrity"],
-Funny:["Professionally winging it","A little chaos, lots of laughs","Powered by snacks and dreams","Comedy in progress"],
-Motivational:["Progress over perfection","Dream big, start small","Keep showing up","Becoming better every day"],
-Minimalist:["Less noise, more meaning","Quietly building","Simply being","One thing at a time"],
-Confident:["Own your story","Bold ideas, bigger goals","Made to make moves","Built different"],
-Friendly:["Your internet friend","Here to connect","Good people, good energy","Come say hello"],
-Luxury:["Elevated everyday living","Timeless style","Curated with care","Quiet luxury mindset"]
+const templates = {
+ English:[
+  "✨ {brand}\\n💫 Sharing inspiration in {niche}\\n🌿 Follow along for more!",
+  "Welcome to {brand} 🚀\\nYour destination for {niche}\\n👇 Join our community",
+  "{brand} | {niche} 💎\\nIdeas • Inspiration • Discoveries\\n✨ Stay connected"
+ ],
+ Hindi:[
+  "✨ {brand}\\n💫 {niche} से जुड़ी प्रेरणा और जानकारी\\n🌿 हमारे साथ जुड़ें!",
+  "स्वागत है {brand} में 🚀\\nआपका {niche} का अपना मंच\\n👇 जुड़े रहें",
+  "{brand} 💖\\n{niche} | प्रेरणा | नई जानकारी\\n✨ हमारे समुदाय का हिस्सा बनें"
+ ],
+ Marathi:[
+  "✨ {brand}\\n💫 {niche} मधील प्रेरणा आणि माहिती\\n🌿 आमच्यासोबत जोडलेले रहा!",
+  "{brand} मध्ये स्वागत 🚀\\nतुमच्यासाठी खास {niche}\\n👇 आमच्याशी जोडले जा",
+  "{brand} 💖\\n{niche} | प्रेरणा | नवीन कल्पना\\n✨ आमच्या समुदायात सामील व्हा"
+ ],
+ Spanish:[
+  "✨ {brand}\\n💫 Inspiración y contenido de {niche}\\n🌿 ¡Síguenos para más!",
+  "Bienvenido a {brand} 🚀\\nTu espacio de {niche}\\n👇 Únete a nuestra comunidad",
+  "{brand} 💎\\nIdeas • Inspiración • {niche}\\n✨ Descubre más"
+ ],
+ French:[
+  "✨ {brand}\\n💫 Inspiration et contenu {niche}\\n🌿 Suivez-nous pour plus!",
+  "Bienvenue chez {brand} 🚀\\nVotre univers {niche}\\n👇 Rejoignez-nous",
+  "{brand} 💎\\nIdées • Inspiration • {niche}\\n✨ Découvrez-en plus"
+ ],
+ German:[
+  "✨ {brand}\\n💫 Inspiration und Inhalte rund um {niche}\\n🌿 Folge uns!",
+  "Willkommen bei {brand} 🚀\\nDeine Welt für {niche}\\n👇 Sei dabei",
+  "{brand} 💎\\nIdeen • Inspiration • {niche}\\n✨ Entdecke mehr"
+ ],
+ Portuguese:[
+  "✨ {brand}\\n💫 Inspiração e conteúdo sobre {niche}\\n🌿 Siga para mais!",
+  "Bem-vindo à {brand} 🚀\\nSeu espaço de {niche}\\n👇 Faça parte",
+  "{brand} 💎\\nIdeias • Inspiração • {niche}\\n✨ Descubra mais"
+ ],
+ Arabic:[
+  "✨ {brand}\\n💫 إلهام ومحتوى عن {niche}\\n🌿 تابعنا للمزيد!",
+  "مرحباً بك في {brand} 🚀\\nمساحتك الخاصة بـ {niche}\\n👇 انضم إلينا",
+  "{brand} 💎\\nأفكار • إلهام • {niche}\\n✨ اكتشف المزيد"
+ ],
+ Japanese:[
+  "✨ {brand}\\n💫 {niche}のインスピレーションと情報\\n🌿ぜひフォローしてください！",
+  "{brand}へようこそ 🚀\\n{niche}のための場所\\n👇ぜひ参加してください",
+  "{brand} 💎\\nアイデア • インスピレーション • {niche}\\n✨もっと発見しよう"
+ ]
 };
 
-const platformLines={
-Instagram:["Creator | Storyteller","Daily moments and inspiration","DMs open for connections","Fresh ideas and new posts"],
-TikTok:["Short-form fun and ideas","Follow for the next one","Creating one video at a time","Your scroll-stop corner"],
-Facebook:["Community | Stories | Updates","Let's stay connected","Sharing useful ideas","Welcome to my page"],
-YouTube:["Videos | Ideas | New uploads","Subscribe and join the journey","New stories on the channel","Watch, learn and grow"],
-LinkedIn:["Professional insights and ideas","Building meaningful connections","Sharing expertise and lessons","Let's connect professionally"]
-};
+function generateBios(){
+ const brand=document.getElementById("brand").value.trim();
+ const niche=document.getElementById("niche").value;
+ const language=document.getElementById("language").value;
+ const results=document.getElementById("results");
 
-const emojis=["✨","🌿","🚀","💫","🤍","🔥","🌸","🎯","☀️","💡","📍","🌈","🙌","⭐","🎨","📈","💎"];
-let bios=[];
+ if(!brand){
+  alert("Please enter your brand or name.");
+  return;
+ }
 
-function pick(a){return a[Math.floor(Math.random()*a.length)]}
+ const selected=templates[language]||templates.English;
+ results.innerHTML="";
 
-function createBio(){
-let name=document.getElementById("name").value.trim();
-let niche=document.getElementById("niche").value.trim()||pick(topics);
-let audience=document.getElementById("audience").value.trim();
-let platform=document.getElementById("platform").value;
-let tone=document.getElementById("tone").value;
-let cta=document.getElementById("cta").value;
-let emoji=document.getElementById("emoji").checked;
-let icon=emoji?pick(emojis)+" ":"";
-let end=cta||pick(endings);
+ selected.forEach((template,index)=>{
+  const bio=template.replaceAll("{brand}",brand).replaceAll("{niche}",niche);
+  const card=document.createElement("div");
+  card.className="result";
+  card.style.display="block";
 
-let patterns=[
-`${icon}${name?name+" | ":""}${pick(toneLines[tone])}\n${pick(openers)} ${niche}\n${pick(platformLines[platform])}\n${end}`,
-`${icon}${name?name+"\n":""}${niche} enthusiast\n${pick(toneLines[tone])}\n${audience?"Creating for "+audience:pick(topics)}\n${end}`,
-`${icon}${pick(openers)} ${pick(topics)}\n${niche} | ${pick(toneLines[tone])}\n${end}`,
-`${icon}${pick(toneLines[tone])}\nSharing my passion for ${niche}\n${audience?"Here for "+audience:pick(endings)}\n${end}`,
-`${icon}${name?name+" — ":""}${niche}\n${pick(endings)}\n${pick(platformLines[platform])}`,
-`${icon}${pick(platformLines[platform])}\n${pick(toneLines[tone])}\n${niche} • ${pick(topics)}\n${end}`,
-`${icon}${pick(openers)} ${niche}\n${pick(toneLines[tone])}\n${end}`
-];
-return pick(patterns).trim();
-}
+  const heading=document.createElement("strong");
+  heading.textContent="Bio Option "+(index+1);
 
-function generate(){
-let target=Number(document.getElementById("count").value);
-let unique=new Set();
-let tries=0;
-while(unique.size<target&&tries<target*100){
-unique.add(createBio());
-tries++;
-}
-bios=[...unique];
-render();
-document.getElementById("toolbar").style.display="flex";
-document.getElementById("status").textContent=bios.length+" bios generated";
-}
+  const text=document.createElement("p");
+  text.className="bio";
+  text.textContent=bio;
 
-function render(){
-let root=document.getElementById("results");
-root.innerHTML="";
-bios.forEach((bio,i)=>{
-let card=document.createElement("div");
-card.className="bio";
-let heading=document.createElement("strong");
-heading.textContent="Bio "+(i+1);
-let text=document.createElement("p");
-text.textContent=bio;
-let copy=document.createElement("button");
-copy.className="secondary";
-copy.textContent="Copy Bio";
-copy.onclick=()=>copyText(bio,copy);
-let replace=document.createElement("button");
-replace.className="secondary";
-replace.textContent="Replace";
-replace.onclick=()=>{
-let fresh=createBio(),n=0;
-while(bios.includes(fresh)&&n++<100)fresh=createBio();
-bios[i]=fresh;render();
-};
-card.append(heading,text,copy,replace);
-root.appendChild(card);
-});
-}
+  const copy=document.createElement("button");
+  copy.className="copy";
+  copy.textContent="Copy Bio";
+  copy.onclick=()=>navigator.clipboard.writeText(bio)
+    .then(()=>copy.textContent="Copied!")
+    .catch(()=>alert("Please copy the bio manually."));
 
-async function copyText(text,button){
-try{
-await navigator.clipboard.writeText(text);
-}catch(e){
-let ta=document.createElement("textarea");
-ta.value=text;document.body.appendChild(ta);
-ta.select();document.execCommand("copy");ta.remove();
-}
-if(button){button.textContent="Copied!";setTimeout(()=>button.textContent="Copy Bio",1200)}
-}
-
-function copyAll(){
-copyText(bios.map((b,i)=>"Bio "+(i+1)+"\n"+b).join("\n\n──────────\n\n"));
-document.getElementById("status").textContent="Copied all bios!";
+  card.append(heading,text,copy);
+  results.append(card);
+ });
 }
 </script>
 </body>
